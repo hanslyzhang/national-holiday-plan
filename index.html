@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PEK 开口多城市机票方案 Top 10</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #626b7a;
+      --line: #d9dee7;
+      --soft: #f5f7fa;
+      --accent: #0b6bcb;
+      --good: #0b7a5a;
+      --warn: #9a5a00;
+      --visa: #6d4aff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: white;
+      line-height: 1.5;
+    }
+    header {
+      padding: 22px 32px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #f8fafc;
+    }
+    main { padding: 18px 32px 36px; max-width: 1540px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: 0; }
+    h2 { margin: 22px 0 10px; font-size: 18px; }
+    h3 { margin: 6px 0 4px; font-size: 15px; line-height: 1.35; }
+    h4 { margin: 0 0 3px; font-size: 13px; }
+    p { margin: 0 0 6px; color: var(--muted); }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pill {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .deal-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px;
+      background: white;
+    }
+    .deal-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .rank { font-weight: 800; color: var(--accent); }
+    .price { color: var(--good); font-size: 20px; font-weight: 850; }
+    .route { font-size: 12px; }
+    .visa-line {
+      border-left: 3px solid var(--visa);
+      background: #f4f1ff;
+      color: #35256c;
+      padding: 5px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .segment-block {
+      border-top: 1px solid var(--line);
+      padding-top: 7px;
+      margin-top: 7px;
+    }
+    .segment-block a {
+      display: inline-flex;
+      margin-top: 5px;
+      min-height: 28px;
+      align-items: center;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .segments {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+      display: grid;
+      gap: 4px;
+    }
+    .segment, .layover {
+      border-left: 3px solid var(--line);
+      padding-left: 7px;
+    }
+    .segment strong, .segment span, .segment em { display: block; }
+    .segment strong { font-size: 12px; }
+    .segment span { color: var(--muted); font-size: 11px; margin-top: 1px; }
+    .segment em { color: var(--ink); font-style: normal; font-size: 11px; margin-top: 1px; }
+    .layover { border-left-color: var(--warn); color: var(--warn); font-weight: 700; font-size: 11px; }
+    .muted { color: var(--muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: white; }
+    table { width: 100%; min-width: 1200px; border-collapse: collapse; }
+    th, td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; }
+    th { background: var(--soft); font-size: 12px; cursor: pointer; white-space: nowrap; }
+    td span { display: block; color: var(--muted); font-size: 11px; margin-top: 1px; }
+    tr:last-child td { border-bottom: 0; }
+    .note {
+      border: 1px solid #ead7a5;
+      background: #fff8e6;
+      color: #4e3a09;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+    footer { margin-top: 18px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 760px) {
+      header, main { padding-left: 18px; padding-right: 18px; }
+      h1 { font-size: 24px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>北京出发：开口多城市机票方案 Top 10</h1>
+    <p>行程形态：PEK -> A，A -> B，B -> PEK。去程 2026-09-25 至 2026-09-27；中段 2026-09-30 至 2026-10-04；返程不晚于 2026-10-07。</p>
+    <div class="meta">
+      <span class="pill">长途段：星盟，最多一次中转</span>
+      <span class="pill">A-B 段：最多一次中转，不强制星盟</span>
+      <span class="pill">排序：总价 + 少中转 + 不同国家优先</span>
+      <span class="pill">价格来源：Trip.com 实时返回</span>
+      <span class="pill">生成时间：2026-07-16 14:50</span>
+    </div>
+  </header>
+  <main>
+    
+    <section>
+      <h2>需要签证 / 电子签版</h2>
+      <div class="note">包含申根、英国、俄罗斯、土耳其、澳洲等需要提前办理签证或电子签的组合。若 A/B 都是申根国家，通常一张申根签可覆盖多国短期旅行。</div>
+      <div class="cards">
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#1</span>
+        <span class="price">US$1,115</span>
+      </div>
+      <h3>阿姆斯特丹 / Amsterdam (AMS, 荷兰 NL) -> 奥斯陆 / Oslo (OSL, 挪威 NO)</h3>
+      <p class="route">北京进 AMS，AMS 到 OSL，从 OSL 回北京</p>
+      <p class="visa-line">签证：A 需申根签证；B 需申根签证</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$479 · 2026-09-27 · Thai Airways · 1 次中转 · 25h 35m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; BKK</strong><span>09-27 17:05 - 09-27 21:15 · 5h 10m</span><em>TG615 · Thai Airways · Airbus A350 XWB</em></li>
+<li class="layover">中转等待：Bangkok BKK · 8h 20m</li>
+<li class="segment"><strong>BKK -&gt; AMS</strong><span>09-28 05:35 - 09-28 12:40 · 12h 05m</span><em>TG936 · Thai Airways · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-ams/tickets-pek-ams/?dcity=pek&amp;acity=ams&amp;dairport=PEK&amp;aairport=AMS&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$131 · 2026-10-01 · Norwegian · 直飞 · 1h 45m</p>
+        <ol class="segments">
+<li class="segment"><strong>AMS -&gt; OSL</strong><span>10-01 21:45 - 10-01 23:30 · 1h 45m</span><em>DY1259 · Norwegian · Boeing 737-800</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/ams-to-osl/tickets-ams-osl/?dcity=ams&amp;acity=osl&amp;dairport=AMS&amp;aairport=OSL&amp;ddate=2026-10-01&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$505 · 2026-10-03 · Air China, Lufthansa · 1 次中转 · 22h 55m</p>
+        <ol class="segments">
+<li class="segment"><strong>OSL -&gt; FRA T1</strong><span>10-03 06:15 - 10-03 08:25 · 2h 10m</span><em>LH867 · Lufthansa · Airbus A320-212</em></li>
+<li class="layover">中转等待：Frankfurt FRA T1 · 11h 25m</li>
+<li class="segment"><strong>FRA T1 -&gt; PEK T3</strong><span>10-03 19:50 - 10-04 11:10 · 9h 20m</span><em>CA932 · Air China · Boeing 777-300</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/osl-to-pek/tickets-osl-pek/?dcity=osl&amp;acity=pek&amp;dairport=OSL&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#2</span>
+        <span class="price">US$1,193</span>
+      </div>
+      <h3>阿姆斯特丹 / Amsterdam (AMS, 荷兰 NL) -> 斯德哥尔摩 / Stockholm (ARN, 瑞典 SE)</h3>
+      <p class="route">北京进 AMS，AMS 到 ARN，从 ARN 回北京</p>
+      <p class="visa-line">签证：A 需申根签证；B 需申根签证</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$479 · 2026-09-27 · Thai Airways · 1 次中转 · 25h 35m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; BKK</strong><span>09-27 17:05 - 09-27 21:15 · 5h 10m</span><em>TG615 · Thai Airways · Airbus A350 XWB</em></li>
+<li class="layover">中转等待：Bangkok BKK · 8h 20m</li>
+<li class="segment"><strong>BKK -&gt; AMS</strong><span>09-28 05:35 - 09-28 12:40 · 12h 05m</span><em>TG936 · Thai Airways · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-ams/tickets-pek-ams/?dcity=pek&amp;acity=ams&amp;dairport=PEK&amp;aairport=AMS&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$126 · 2026-10-02 · Norwegian Air International Ltd · 直飞 · 2h 00m</p>
+        <ol class="segments">
+<li class="segment"><strong>AMS -&gt; ARN T5</strong><span>10-02 21:35 - 10-02 23:35 · 2h 00m</span><em>D84354 · Norwegian Air International Ltd · Boeing 737 MAX 8</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/ams-to-arn/tickets-ams-arn/?dcity=ams&amp;acity=arn&amp;dairport=AMS&amp;aairport=ARN&amp;ddate=2026-10-02&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$588 · 2026-10-03 · Air China · 直飞 · 8h 30m</p>
+        <ol class="segments">
+<li class="segment"><strong>ARN T5 -&gt; PEK T3</strong><span>10-03 19:10 - 10-04 09:40 · 8h 30m</span><em>CA912 · Air China · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/arn-to-pek/tickets-arn-pek/?dcity=arn&amp;acity=pek&amp;dairport=ARN&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#3</span>
+        <span class="price">US$1,197</span>
+      </div>
+      <h3>莫斯科 / Moscow (SVO, 俄罗斯 RU) -> 伊斯坦布尔 / Istanbul (IST, 土耳其 TR)</h3>
+      <p class="route">北京进 SVO，SVO 到 IST，从 IST 回北京</p>
+      <p class="visa-line">签证：A 需俄罗斯电子签/签证；团体免签不按个人自由行处理；B 需土耳其电子签/签证</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$502 · 2026-09-26 · Air China · 直飞 · 8h 10m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; SVO C</strong><span>09-26 11:30 - 09-26 14:40 · 8h 10m</span><em>CA753 · Air China · Boeing 777-300ER</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-svo/tickets-pek-svo/?dcity=pek&amp;acity=svo&amp;dairport=PEK&amp;aairport=SVO&amp;ddate=2026-09-26&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$199 · 2026-09-30 · Southwind Airlines · 直飞 · 3h 45m</p>
+        <ol class="segments">
+<li class="segment"><strong>SVO C -&gt; IST</strong><span>09-30 15:05 - 09-30 18:50 · 3h 45m</span><em>2S086 · Southwind Airlines · Boeing 737 MAX 8</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/svo-to-ist/tickets-svo-ist/?dcity=svo&amp;acity=ist&amp;dairport=SVO&amp;aairport=IST&amp;ddate=2026-09-30&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$496 · 2026-10-03 · Thai Airways · 1 次中转 · 18h 15m</p>
+        <ol class="segments">
+<li class="segment"><strong>IST -&gt; BKK</strong><span>10-03 16:30 - 10-04 05:40 · 9h 10m</span><em>TG901 · Thai Airways · Airbus A350 XWB</em></li>
+<li class="layover">中转等待：Bangkok BKK · 4h 20m</li>
+<li class="segment"><strong>BKK -&gt; PEK T3</strong><span>10-04 10:00 - 10-04 15:45 · 4h 45m</span><em>TG614 · Thai Airways · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/ist-to-pek/tickets-ist-pek/?dcity=ist&amp;acity=pek&amp;dairport=IST&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#4</span>
+        <span class="price">US$1,151</span>
+      </div>
+      <h3>慕尼黑 / Munich (MUC, 德国 DE) -> 伊斯坦布尔 / Istanbul (IST, 土耳其 TR)</h3>
+      <p class="route">北京进 MUC，MUC 到 IST，从 IST 回北京</p>
+      <p class="visa-line">签证：A 需申根签证；B 需土耳其电子签/签证</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$536 · 2026-09-27 · Thai Airways · 1 次中转 · 20h 00m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; BKK</strong><span>09-27 17:05 - 09-27 21:15 · 5h 10m</span><em>TG615 · Thai Airways · Airbus A350 XWB</em></li>
+<li class="layover">中转等待：Bangkok BKK · 3h 35m</li>
+<li class="segment"><strong>BKK -&gt; MUC T2</strong><span>09-28 00:50 - 09-28 07:05 · 11h 15m</span><em>TG924 · Thai Airways · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-muc/tickets-pek-muc/?dcity=pek&amp;acity=muc&amp;dairport=PEK&amp;aairport=MUC&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$119 · 2026-09-30 · Turkish Airlines · 直飞 · 2h 40m</p>
+        <ol class="segments">
+<li class="segment"><strong>MUC T1 -&gt; IST</strong><span>09-30 16:25 - 09-30 20:05 · 2h 40m</span><em>TK1634 · Turkish Airlines · Airbus A321neo</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/muc-to-ist/tickets-muc-ist/?dcity=muc&amp;acity=ist&amp;dairport=MUC&amp;aairport=IST&amp;ddate=2026-09-30&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$496 · 2026-10-03 · Thai Airways · 1 次中转 · 18h 15m</p>
+        <ol class="segments">
+<li class="segment"><strong>IST -&gt; BKK</strong><span>10-03 16:30 - 10-04 05:40 · 9h 10m</span><em>TG901 · Thai Airways · Airbus A350 XWB</em></li>
+<li class="layover">中转等待：Bangkok BKK · 4h 20m</li>
+<li class="segment"><strong>BKK -&gt; PEK T3</strong><span>10-04 10:00 - 10-04 15:45 · 4h 45m</span><em>TG614 · Thai Airways · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/ist-to-pek/tickets-ist-pek/?dcity=ist&amp;acity=pek&amp;dairport=IST&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#5</span>
+        <span class="price">US$1,168</span>
+      </div>
+      <h3>慕尼黑 / Munich (MUC, 德国 DE) -> 阿姆斯特丹 / Amsterdam (AMS, 荷兰 NL)</h3>
+      <p class="route">北京进 MUC，MUC 到 AMS，从 AMS 回北京</p>
+      <p class="visa-line">签证：A 需申根签证；B 需申根签证</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$536 · 2026-09-27 · Thai Airways · 1 次中转 · 20h 00m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; BKK</strong><span>09-27 17:05 - 09-27 21:15 · 5h 10m</span><em>TG615 · Thai Airways · Airbus A350 XWB</em></li>
+<li class="layover">中转等待：Bangkok BKK · 3h 35m</li>
+<li class="segment"><strong>BKK -&gt; MUC T2</strong><span>09-28 00:50 - 09-28 07:05 · 11h 15m</span><em>TG924 · Thai Airways · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-muc/tickets-pek-muc/?dcity=pek&amp;acity=muc&amp;dairport=PEK&amp;aairport=MUC&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$129 · 2026-10-01 · KLM Royal Dutch Airlines · 直飞 · 1h 30m</p>
+        <ol class="segments">
+<li class="segment"><strong>MUC T1 -&gt; AMS</strong><span>10-01 07:00 - 10-01 08:30 · 1h 30m</span><em>KL1848 · KLM Royal Dutch Airlines · Boeing 737</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/muc-to-ams/tickets-muc-ams/?dcity=muc&amp;acity=ams&amp;dairport=MUC&amp;aairport=AMS&amp;ddate=2026-10-01&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$503 · 2026-10-03 · Air China, Lufthansa · 1 次中转 · 14h 20m</p>
+        <ol class="segments">
+<li class="segment"><strong>AMS -&gt; MUC T2</strong><span>10-03 08:15 - 10-03 09:40 · 1h 25m</span><em>LH2311 · Lufthansa · Airbus A319</em></li>
+<li class="layover">中转等待：Munich MUC T2 · 3h 20m</li>
+<li class="segment"><strong>MUC T2 -&gt; PEK T3</strong><span>10-03 13:00 - 10-04 04:35 · 9h 35m</span><em>CA962 · Air China · Boeing 777-300</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/ams-to-pek/tickets-ams-pek/?dcity=ams&amp;acity=pek&amp;dairport=AMS&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#6</span>
+        <span class="price">US$1,172</span>
+      </div>
+      <h3>伊斯坦布尔 / Istanbul (IST, 土耳其 TR) -> 莫斯科 / Moscow (SVO, 俄罗斯 RU)</h3>
+      <p class="route">北京进 IST，IST 到 SVO，从 SVO 回北京</p>
+      <p class="visa-line">签证：A 需土耳其电子签/签证；B 需俄罗斯电子签/签证；团体免签不按个人自由行处理</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$639 · 2026-09-27 · Thai Airways · 1 次中转 · 17h 30m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; BKK</strong><span>09-27 17:05 - 09-27 21:15 · 5h 10m</span><em>TG615 · Thai Airways · Airbus A350 XWB</em></li>
+<li class="layover">中转等待：Bangkok BKK · 2h 35m</li>
+<li class="segment"><strong>BKK -&gt; IST</strong><span>09-27 23:50 - 09-28 05:35 · 9h 45m</span><em>TG900 · Thai Airways · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-ist/tickets-pek-ist/?dcity=pek&amp;acity=ist&amp;dairport=PEK&amp;aairport=IST&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$199 · 2026-10-01 · Southwind Airlines · 直飞 · 3h 50m</p>
+        <ol class="segments">
+<li class="segment"><strong>IST -&gt; SVO C</strong><span>10-01 19:55 - 10-01 23:45 · 3h 50m</span><em>2S083 · Southwind Airlines · Boeing 737 MAX 8</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/ist-to-svo/tickets-ist-svo/?dcity=ist&amp;acity=svo&amp;dairport=IST&amp;aairport=SVO&amp;ddate=2026-10-01&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$334 · 2026-10-03 · Air China · 1 次中转 · 14h 05m</p>
+        <ol class="segments">
+<li class="segment"><strong>SVO C -&gt; URC</strong><span>10-03 21:55 - 10-04 08:25 · 5h 30m</span><em>CA714 · Air China · Boeing 737 MAX 8</em></li>
+<li class="layover">中转等待：Urumqi URC · 4h 45m</li>
+<li class="segment"><strong>URC -&gt; PEK T3</strong><span>10-04 13:10 - 10-04 17:00 · 3h 50m</span><em>CA1252 · Air China · Airbus A330</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/svo-to-pek/tickets-svo-pek/?dcity=svo&amp;acity=pek&amp;dairport=SVO&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#7</span>
+        <span class="price">US$1,120</span>
+      </div>
+      <h3>阿姆斯特丹 / Amsterdam (AMS, 荷兰 NL) -> 伊斯坦布尔 / Istanbul (IST, 土耳其 TR)</h3>
+      <p class="route">北京进 AMS，AMS 到 IST，从 IST 回北京</p>
+      <p class="visa-line">签证：A 需申根签证；B 需土耳其电子签/签证</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$479 · 2026-09-27 · Thai Airways · 1 次中转 · 25h 35m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; BKK</strong><span>09-27 17:05 - 09-27 21:15 · 5h 10m</span><em>TG615 · Thai Airways · Airbus A350 XWB</em></li>
+<li class="layover">中转等待：Bangkok BKK · 8h 20m</li>
+<li class="segment"><strong>BKK -&gt; AMS</strong><span>09-28 05:35 - 09-28 12:40 · 12h 05m</span><em>TG936 · Thai Airways · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-ams/tickets-pek-ams/?dcity=pek&amp;acity=ams&amp;dairport=PEK&amp;aairport=AMS&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$145 · 2026-09-30 · Air Serbia · 1 次中转 · 6h 15m</p>
+        <ol class="segments">
+<li class="segment"><strong>AMS -&gt; BEG T2</strong><span>09-30 20:25 - 09-30 22:45 · 2h 20m</span><em>JU263 · Air Serbia · Airbus A220-300</em></li>
+<li class="layover">中转等待：Belgrade BEG T2 · 2h 10m</li>
+<li class="segment"><strong>BEG T2 -&gt; IST</strong><span>10-01 00:55 - 10-01 03:40 · 1h 45m</span><em>JU426 · Air Serbia · Airbus A319</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/ams-to-ist/tickets-ams-ist/?dcity=ams&amp;acity=ist&amp;dairport=AMS&amp;aairport=IST&amp;ddate=2026-09-30&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$496 · 2026-10-03 · Thai Airways · 1 次中转 · 18h 15m</p>
+        <ol class="segments">
+<li class="segment"><strong>IST -&gt; BKK</strong><span>10-03 16:30 - 10-04 05:40 · 9h 10m</span><em>TG901 · Thai Airways · Airbus A350 XWB</em></li>
+<li class="layover">中转等待：Bangkok BKK · 4h 20m</li>
+<li class="segment"><strong>BKK -&gt; PEK T3</strong><span>10-04 10:00 - 10-04 15:45 · 4h 45m</span><em>TG614 · Thai Airways · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/ist-to-pek/tickets-ist-pek/?dcity=ist&amp;acity=pek&amp;dairport=IST&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#8</span>
+        <span class="price">US$1,181</span>
+      </div>
+      <h3>伊斯坦布尔 / Istanbul (IST, 土耳其 TR) -> 布达佩斯 / Budapest (BUD, 匈牙利 HU)</h3>
+      <p class="route">北京进 IST，IST 到 BUD，从 BUD 回北京</p>
+      <p class="visa-line">签证：A 需土耳其电子签/签证；B 需申根签证</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$639 · 2026-09-27 · Thai Airways · 1 次中转 · 17h 30m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; BKK</strong><span>09-27 17:05 - 09-27 21:15 · 5h 10m</span><em>TG615 · Thai Airways · Airbus A350 XWB</em></li>
+<li class="layover">中转等待：Bangkok BKK · 2h 35m</li>
+<li class="segment"><strong>BKK -&gt; IST</strong><span>09-27 23:50 - 09-28 05:35 · 9h 45m</span><em>TG900 · Thai Airways · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-ist/tickets-pek-ist/?dcity=pek&amp;acity=ist&amp;dairport=PEK&amp;aairport=IST&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$63 · 2026-09-30 · Wizz Air · 直飞 · 2h 00m</p>
+        <ol class="segments">
+<li class="segment"><strong>IST -&gt; BUD T2</strong><span>09-30 09:25 - 09-30 10:25 · 2h 00m</span><em>W62430 · Wizz Air · Airbus A321neo</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/ist-to-bud/tickets-ist-bud/?dcity=ist&amp;acity=bud&amp;dairport=IST&amp;aairport=BUD&amp;ddate=2026-09-30&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$479 · 2026-10-03 · Turkish Airlines · 1 次中转 · 14h 50m</p>
+        <ol class="segments">
+<li class="segment"><strong>BUD T2A -&gt; IST</strong><span>10-03 09:00 - 10-03 12:15 · 2h 15m</span><em>TK1036 · Turkish Airlines · Airbus A321neo</em></li>
+<li class="layover">中转等待：Istanbul IST · 3h 45m</li>
+<li class="segment"><strong>IST -&gt; PEK T3</strong><span>10-03 16:00 - 10-04 05:50 · 8h 50m</span><em>TK196 · Turkish Airlines · Boeing 787-9</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/bud-to-pek/tickets-bud-pek/?dcity=bud&amp;acity=pek&amp;dairport=BUD&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#9</span>
+        <span class="price">US$1,184</span>
+      </div>
+      <h3>慕尼黑 / Munich (MUC, 德国 DE) -> 奥斯陆 / Oslo (OSL, 挪威 NO)</h3>
+      <p class="route">北京进 MUC，MUC 到 OSL，从 OSL 回北京</p>
+      <p class="visa-line">签证：A 需申根签证；B 需申根签证</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$536 · 2026-09-27 · Thai Airways · 1 次中转 · 20h 00m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; BKK</strong><span>09-27 17:05 - 09-27 21:15 · 5h 10m</span><em>TG615 · Thai Airways · Airbus A350 XWB</em></li>
+<li class="layover">中转等待：Bangkok BKK · 3h 35m</li>
+<li class="segment"><strong>BKK -&gt; MUC T2</strong><span>09-28 00:50 - 09-28 07:05 · 11h 15m</span><em>TG924 · Thai Airways · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-muc/tickets-pek-muc/?dcity=pek&amp;acity=muc&amp;dairport=PEK&amp;aairport=MUC&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$143 · 2026-09-30 · Norwegian · 直飞 · 2h 10m</p>
+        <ol class="segments">
+<li class="segment"><strong>MUC T1 -&gt; OSL</strong><span>09-30 13:55 - 09-30 16:05 · 2h 10m</span><em>DY1157 · Norwegian · Boeing 737-800</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/muc-to-osl/tickets-muc-osl/?dcity=muc&amp;acity=osl&amp;dairport=MUC&amp;aairport=OSL&amp;ddate=2026-09-30&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$505 · 2026-10-03 · Air China, Lufthansa · 1 次中转 · 22h 55m</p>
+        <ol class="segments">
+<li class="segment"><strong>OSL -&gt; FRA T1</strong><span>10-03 06:15 - 10-03 08:25 · 2h 10m</span><em>LH867 · Lufthansa · Airbus A320-212</em></li>
+<li class="layover">中转等待：Frankfurt FRA T1 · 11h 25m</li>
+<li class="segment"><strong>FRA T1 -&gt; PEK T3</strong><span>10-03 19:50 - 10-04 11:10 · 9h 20m</span><em>CA932 · Air China · Boeing 777-300</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/osl-to-pek/tickets-osl-pek/?dcity=osl&amp;acity=pek&amp;dairport=OSL&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#10</span>
+        <span class="price">US$1,185</span>
+      </div>
+      <h3>哥本哈根 / Copenhagen (CPH, 丹麦 DK) -> 布达佩斯 / Budapest (BUD, 匈牙利 HU)</h3>
+      <p class="route">北京进 CPH，CPH 到 BUD，从 BUD 回北京</p>
+      <p class="visa-line">签证：A 需申根签证；B 需申根签证</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$670 · 2026-09-27 · Thai Airways · 1 次中转 · 20h 35m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; BKK</strong><span>09-27 17:05 - 09-27 21:15 · 5h 10m</span><em>TG615 · Thai Airways · Airbus A350 XWB</em></li>
+<li class="layover">中转等待：Bangkok BKK · 3h 55m</li>
+<li class="segment"><strong>BKK -&gt; CPH T3</strong><span>09-28 01:10 - 09-28 07:40 · 11h 30m</span><em>TG950 · Thai Airways · Boeing 777-300ER</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-cph/tickets-pek-cph/?dcity=pek&amp;acity=cph&amp;dairport=PEK&amp;aairport=CPH&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$36 · 2026-09-30 · Wizz Air · 直飞 · 1h 55m</p>
+        <ol class="segments">
+<li class="segment"><strong>CPH T2 -&gt; BUD T2</strong><span>09-30 14:40 - 09-30 16:35 · 1h 55m</span><em>W62252 · Wizz Air · Airbus A321neo</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/cph-to-bud/tickets-cph-bud/?dcity=cph&amp;acity=bud&amp;dairport=CPH&amp;aairport=BUD&amp;ddate=2026-09-30&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$479 · 2026-10-03 · Turkish Airlines · 1 次中转 · 14h 50m</p>
+        <ol class="segments">
+<li class="segment"><strong>BUD T2A -&gt; IST</strong><span>10-03 09:00 - 10-03 12:15 · 2h 15m</span><em>TK1036 · Turkish Airlines · Airbus A321neo</em></li>
+<li class="layover">中转等待：Istanbul IST · 3h 45m</li>
+<li class="segment"><strong>IST -&gt; PEK T3</strong><span>10-03 16:00 - 10-04 05:50 · 8h 50m</span><em>TK196 · Turkish Airlines · Boeing 787-9</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/bud-to-pek/tickets-bud-pek/?dcity=bud&amp;acity=pek&amp;dairport=BUD&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    </div>
+    </section>
+    <section>
+      <h2>需要签证 / 电子签版总览</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>A 入境城市</th>
+              <th>B 返程城市</th>
+              <th>签证状态</th>
+              <th>总价</th>
+              <th>PEK->A</th>
+              <th>A->B</th>
+              <th>B->PEK</th>
+              <th>去程日期</th>
+              <th>A-B 日期</th>
+              <th>返程日期</th>
+              <th>总中转</th>
+              <th>航班号</th>
+            </tr>
+          </thead>
+          <tbody>
+    <tr>
+      <td>1</td>
+      <td><strong>阿姆斯特丹 / Amsterdam (AMS, 荷兰 NL)</strong><span>2026-09-27 · Thai Airways</span></td>
+      <td><strong>奥斯陆 / Oslo (OSL, 挪威 NO)</strong><span>2026-10-03 · Air China, Lufthansa</span></td>
+      <td>需申根签证<br>需申根签证</td>
+      <td data-sort="1115">US$1,115</td>
+      <td data-sort="479">US$479</td>
+      <td data-sort="131">US$131</td>
+      <td data-sort="505">US$505</td>
+      <td>2026-09-27</td>
+      <td>2026-10-01</td>
+      <td>2026-10-03</td>
+      <td data-sort="2">2 次</td>
+      <td>TG615, TG936<br>DY1259<br>LH867, CA932</td>
+    </tr>
+    
+
+    <tr>
+      <td>2</td>
+      <td><strong>阿姆斯特丹 / Amsterdam (AMS, 荷兰 NL)</strong><span>2026-09-27 · Thai Airways</span></td>
+      <td><strong>斯德哥尔摩 / Stockholm (ARN, 瑞典 SE)</strong><span>2026-10-03 · Air China</span></td>
+      <td>需申根签证<br>需申根签证</td>
+      <td data-sort="1193">US$1,193</td>
+      <td data-sort="479">US$479</td>
+      <td data-sort="126">US$126</td>
+      <td data-sort="588">US$588</td>
+      <td>2026-09-27</td>
+      <td>2026-10-02</td>
+      <td>2026-10-03</td>
+      <td data-sort="1">1 次</td>
+      <td>TG615, TG936<br>D84354<br>CA912</td>
+    </tr>
+    
+
+    <tr>
+      <td>3</td>
+      <td><strong>莫斯科 / Moscow (SVO, 俄罗斯 RU)</strong><span>2026-09-26 · Air China</span></td>
+      <td><strong>伊斯坦布尔 / Istanbul (IST, 土耳其 TR)</strong><span>2026-10-03 · Thai Airways</span></td>
+      <td>需俄罗斯电子签/签证；团体免签不按个人自由行处理<br>需土耳其电子签/签证</td>
+      <td data-sort="1197">US$1,197</td>
+      <td data-sort="502">US$502</td>
+      <td data-sort="199">US$199</td>
+      <td data-sort="496">US$496</td>
+      <td>2026-09-26</td>
+      <td>2026-09-30</td>
+      <td>2026-10-03</td>
+      <td data-sort="1">1 次</td>
+      <td>CA753<br>2S086<br>TG901, TG614</td>
+    </tr>
+    
+
+    <tr>
+      <td>4</td>
+      <td><strong>慕尼黑 / Munich (MUC, 德国 DE)</strong><span>2026-09-27 · Thai Airways</span></td>
+      <td><strong>伊斯坦布尔 / Istanbul (IST, 土耳其 TR)</strong><span>2026-10-03 · Thai Airways</span></td>
+      <td>需申根签证<br>需土耳其电子签/签证</td>
+      <td data-sort="1151">US$1,151</td>
+      <td data-sort="536">US$536</td>
+      <td data-sort="119">US$119</td>
+      <td data-sort="496">US$496</td>
+      <td>2026-09-27</td>
+      <td>2026-09-30</td>
+      <td>2026-10-03</td>
+      <td data-sort="2">2 次</td>
+      <td>TG615, TG924<br>TK1634<br>TG901, TG614</td>
+    </tr>
+    
+
+    <tr>
+      <td>5</td>
+      <td><strong>慕尼黑 / Munich (MUC, 德国 DE)</strong><span>2026-09-27 · Thai Airways</span></td>
+      <td><strong>阿姆斯特丹 / Amsterdam (AMS, 荷兰 NL)</strong><span>2026-10-03 · Air China, Lufthansa</span></td>
+      <td>需申根签证<br>需申根签证</td>
+      <td data-sort="1168">US$1,168</td>
+      <td data-sort="536">US$536</td>
+      <td data-sort="129">US$129</td>
+      <td data-sort="503">US$503</td>
+      <td>2026-09-27</td>
+      <td>2026-10-01</td>
+      <td>2026-10-03</td>
+      <td data-sort="2">2 次</td>
+      <td>TG615, TG924<br>KL1848<br>LH2311, CA962</td>
+    </tr>
+    
+
+    <tr>
+      <td>6</td>
+      <td><strong>伊斯坦布尔 / Istanbul (IST, 土耳其 TR)</strong><span>2026-09-27 · Thai Airways</span></td>
+      <td><strong>莫斯科 / Moscow (SVO, 俄罗斯 RU)</strong><span>2026-10-03 · Air China</span></td>
+      <td>需土耳其电子签/签证<br>需俄罗斯电子签/签证；团体免签不按个人自由行处理</td>
+      <td data-sort="1172">US$1,172</td>
+      <td data-sort="639">US$639</td>
+      <td data-sort="199">US$199</td>
+      <td data-sort="334">US$334</td>
+      <td>2026-09-27</td>
+      <td>2026-10-01</td>
+      <td>2026-10-03</td>
+      <td data-sort="2">2 次</td>
+      <td>TG615, TG900<br>2S083<br>CA714, CA1252</td>
+    </tr>
+    
+
+    <tr>
+      <td>7</td>
+      <td><strong>阿姆斯特丹 / Amsterdam (AMS, 荷兰 NL)</strong><span>2026-09-27 · Thai Airways</span></td>
+      <td><strong>伊斯坦布尔 / Istanbul (IST, 土耳其 TR)</strong><span>2026-10-03 · Thai Airways</span></td>
+      <td>需申根签证<br>需土耳其电子签/签证</td>
+      <td data-sort="1120">US$1,120</td>
+      <td data-sort="479">US$479</td>
+      <td data-sort="145">US$145</td>
+      <td data-sort="496">US$496</td>
+      <td>2026-09-27</td>
+      <td>2026-09-30</td>
+      <td>2026-10-03</td>
+      <td data-sort="3">3 次</td>
+      <td>TG615, TG936<br>JU263, JU426<br>TG901, TG614</td>
+    </tr>
+    
+
+    <tr>
+      <td>8</td>
+      <td><strong>伊斯坦布尔 / Istanbul (IST, 土耳其 TR)</strong><span>2026-09-27 · Thai Airways</span></td>
+      <td><strong>布达佩斯 / Budapest (BUD, 匈牙利 HU)</strong><span>2026-10-03 · Turkish Airlines</span></td>
+      <td>需土耳其电子签/签证<br>需申根签证</td>
+      <td data-sort="1181">US$1,181</td>
+      <td data-sort="639">US$639</td>
+      <td data-sort="63">US$63</td>
+      <td data-sort="479">US$479</td>
+      <td>2026-09-27</td>
+      <td>2026-09-30</td>
+      <td>2026-10-03</td>
+      <td data-sort="2">2 次</td>
+      <td>TG615, TG900<br>W62430<br>TK1036, TK196</td>
+    </tr>
+    
+
+    <tr>
+      <td>9</td>
+      <td><strong>慕尼黑 / Munich (MUC, 德国 DE)</strong><span>2026-09-27 · Thai Airways</span></td>
+      <td><strong>奥斯陆 / Oslo (OSL, 挪威 NO)</strong><span>2026-10-03 · Air China, Lufthansa</span></td>
+      <td>需申根签证<br>需申根签证</td>
+      <td data-sort="1184">US$1,184</td>
+      <td data-sort="536">US$536</td>
+      <td data-sort="143">US$143</td>
+      <td data-sort="505">US$505</td>
+      <td>2026-09-27</td>
+      <td>2026-09-30</td>
+      <td>2026-10-03</td>
+      <td data-sort="2">2 次</td>
+      <td>TG615, TG924<br>DY1157<br>LH867, CA932</td>
+    </tr>
+    
+
+    <tr>
+      <td>10</td>
+      <td><strong>哥本哈根 / Copenhagen (CPH, 丹麦 DK)</strong><span>2026-09-27 · Thai Airways</span></td>
+      <td><strong>布达佩斯 / Budapest (BUD, 匈牙利 HU)</strong><span>2026-10-03 · Turkish Airlines</span></td>
+      <td>需申根签证<br>需申根签证</td>
+      <td data-sort="1185">US$1,185</td>
+      <td data-sort="670">US$670</td>
+      <td data-sort="36">US$36</td>
+      <td data-sort="479">US$479</td>
+      <td>2026-09-27</td>
+      <td>2026-09-30</td>
+      <td>2026-10-03</td>
+      <td data-sort="2">2 次</td>
+      <td>TG615, TG950<br>W62252<br>TK1036, TK196</td>
+    </tr>
+    </tbody>
+        </table>
+      </div>
+    </section>
+    
+    
+    <section>
+      <h2>中国护照免签版</h2>
+      <div class="note">A、B 两个入境国家均按中国普通护照旅游免签筛选。仍需复核停留天数、入境口岸、第三国中转和护照有效期。</div>
+      <div class="cards">
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#1</span>
+        <span class="price">US$1,740</span>
+      </div>
+      <h3>Sarajevo / Sarajevo (SJJ, BA BA) -> Belgrade / Belgrade (BEG, RS RS)</h3>
+      <p class="route">北京进 SJJ，SJJ 到 BEG，从 BEG 回北京</p>
+      <p class="visa-line">签证：A 免签：波黑，90天；B 免签：塞尔维亚，30天</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$801 · 2026-09-27 · Turkish Airlines · 1 次中转 · 18h 30m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; IST</strong><span>09-27 07:20 - 09-27 12:45 · 10h 25m</span><em>TK197 · Turkish Airlines · Boeing 787-9</em></li>
+<li class="layover">中转等待：Istanbul IST · 6h 10m</li>
+<li class="segment"><strong>IST -&gt; SJJ</strong><span>09-27 18:55 - 09-27 19:50 · 1h 55m</span><em>TK1025 · Turkish Airlines · Airbus A321</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-sjj/tickets-pek-sjj/?dcity=pek&amp;acity=sjj&amp;dairport=PEK&amp;aairport=SJJ&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$100 · 2026-10-01 · Air Serbia · 直飞 · 0h 50m</p>
+        <ol class="segments">
+<li class="segment"><strong>SJJ -&gt; BEG T2</strong><span>10-01 15:10 - 10-01 16:00 · 0h 50m</span><em>JU653 · Air Serbia · Embraer 195</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/sjj-to-beg/tickets-sjj-beg/?dcity=sjj&amp;acity=beg&amp;dairport=SJJ&amp;aairport=BEG&amp;ddate=2026-10-01&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$839 · 2026-10-03 · Air China, Turkish Airlines · 1 次中转 · 14h 20m</p>
+        <ol class="segments">
+<li class="segment"><strong>BEG T2 -&gt; IST</strong><span>10-03 09:00 - 10-03 11:50 · 1h 50m</span><em>TK1082 · Turkish Airlines · Airbus A321</em></li>
+<li class="layover">中转等待：Istanbul IST · 3h 05m</li>
+<li class="segment"><strong>IST -&gt; PEK T3</strong><span>10-03 14:55 - 10-04 05:20 · 9h 25m</span><em>CA860 · Air China · Airbus A330-200</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/beg-to-pek/tickets-beg-pek/?dcity=beg&amp;acity=pek&amp;dairport=BEG&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#2</span>
+        <span class="price">US$1,688</span>
+      </div>
+      <h3>Sarajevo / Sarajevo (SJJ, BA BA) -> Rinas / Rinas (TIA, AL AL)</h3>
+      <p class="route">北京进 SJJ，SJJ 到 TIA，从 TIA 回北京</p>
+      <p class="visa-line">签证：A 免签：波黑，90天；B 免签：阿尔巴尼亚，90天</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$801 · 2026-09-27 · Turkish Airlines · 1 次中转 · 18h 30m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; IST</strong><span>09-27 07:20 - 09-27 12:45 · 10h 25m</span><em>TK197 · Turkish Airlines · Boeing 787-9</em></li>
+<li class="layover">中转等待：Istanbul IST · 6h 10m</li>
+<li class="segment"><strong>IST -&gt; SJJ</strong><span>09-27 18:55 - 09-27 19:50 · 1h 55m</span><em>TK1025 · Turkish Airlines · Airbus A321</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-sjj/tickets-pek-sjj/?dcity=pek&amp;acity=sjj&amp;dairport=PEK&amp;aairport=SJJ&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$50 · 2026-10-01 · Wizz Air Malta · 1 次中转 · 19h 40m</p>
+        <ol class="segments">
+<li class="segment"><strong>SJJ -&gt; FCO</strong><span>10-01 22:55 - 10-02 00:25 · 1h 30m</span><em>W46160 · Wizz Air Malta · Airbus A321neo</em></li>
+<li class="layover">中转等待：Rome FCO T3 · 16h 35m</li>
+<li class="segment"><strong>FCO T3 -&gt; TIA</strong><span>10-02 17:00 - 10-02 18:35 · 1h 35m</span><em>W45016 · Wizz Air Malta · Airbus A321</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/sjj-to-tia/tickets-sjj-tia/?dcity=sjj&amp;acity=tia&amp;dairport=SJJ&amp;aairport=TIA&amp;ddate=2026-10-01&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$837 · 2026-10-05 · Air China, Austrian Airlines · 1 次中转 · 16h 15m</p>
+        <ol class="segments">
+<li class="segment"><strong>TIA -&gt; VIE T3</strong><span>10-05 12:05 - 10-05 13:35 · 1h 30m</span><em>OS752 · Austrian Airlines · Airbus A320</em></li>
+<li class="layover">中转等待：Vienna VIE T3 · 5h 25m</li>
+<li class="segment"><strong>VIE T3 -&gt; PEK T3</strong><span>10-05 19:00 - 10-06 10:20 · 9h 20m</span><em>CA618 · Air China · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/tia-to-pek/tickets-tia-pek/?dcity=tia&amp;acity=pek&amp;dairport=TIA&amp;aairport=PEK&amp;ddate=2026-10-05&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#3</span>
+        <span class="price">US$1,693</span>
+      </div>
+      <h3>Belgrade / Belgrade (BEG, RS RS) -> Rinas / Rinas (TIA, AL AL)</h3>
+      <p class="route">北京进 BEG，BEG 到 TIA，从 TIA 回北京</p>
+      <p class="visa-line">签证：A 免签：塞尔维亚，30天；B 免签：阿尔巴尼亚，90天</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$808 · 2026-09-27 · Turkish Airlines · 1 次中转 · 13h 50m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; IST</strong><span>09-27 07:20 - 09-27 12:45 · 10h 25m</span><em>TK197 · Turkish Airlines · Boeing 787-9</em></li>
+<li class="layover">中转等待：Istanbul IST · 1h 40m</li>
+<li class="segment"><strong>IST -&gt; BEG T2</strong><span>09-27 14:25 - 09-27 15:10 · 1h 45m</span><em>TK1079 · Turkish Airlines · Airbus A321neo</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-beg/tickets-pek-beg/?dcity=pek&amp;acity=beg&amp;dairport=PEK&amp;aairport=BEG&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$48 · 2026-09-30 · Wizz Air, Wizz Air Malta · 1 次中转 · 18h 25m</p>
+        <ol class="segments">
+<li class="segment"><strong>BEG T1 -&gt; BGY</strong><span>09-30 21:15 - 09-30 23:00 · 1h 45m</span><em>W64123 · Wizz Air · Airbus A321neo</em></li>
+<li class="layover">中转等待：Milan MXP T1 · 14h 45m</li>
+<li class="segment"><strong>MXP T1 -&gt; TIA</strong><span>10-01 13:45 - 10-01 15:40 · 1h 55m</span><em>W45026 · Wizz Air Malta · Airbus A321</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/beg-to-tia/tickets-beg-tia/?dcity=beg&amp;acity=tia&amp;dairport=BEG&amp;aairport=TIA&amp;ddate=2026-09-30&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$837 · 2026-10-05 · Air China, Austrian Airlines · 1 次中转 · 16h 15m</p>
+        <ol class="segments">
+<li class="segment"><strong>TIA -&gt; VIE T3</strong><span>10-05 12:05 - 10-05 13:35 · 1h 30m</span><em>OS752 · Austrian Airlines · Airbus A320</em></li>
+<li class="layover">中转等待：Vienna VIE T3 · 5h 25m</li>
+<li class="segment"><strong>VIE T3 -&gt; PEK T3</strong><span>10-05 19:00 - 10-06 10:20 · 9h 20m</span><em>CA618 · Air China · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/tia-to-pek/tickets-tia-pek/?dcity=tia&amp;acity=pek&amp;dairport=TIA&amp;aairport=PEK&amp;ddate=2026-10-05&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#4</span>
+        <span class="price">US$1,695</span>
+      </div>
+      <h3>Rinas / Rinas (TIA, AL AL) -> Belgrade / Belgrade (BEG, RS RS)</h3>
+      <p class="route">北京进 TIA，TIA 到 BEG，从 BEG 回北京</p>
+      <p class="visa-line">签证：A 免签：阿尔巴尼亚，90天；B 免签：塞尔维亚，30天</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$816 · 2026-09-27 · Turkish Airlines · 1 次中转 · 18h 00m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; IST</strong><span>09-27 07:20 - 09-27 12:45 · 10h 25m</span><em>TK197 · Turkish Airlines · Boeing 787-9</em></li>
+<li class="layover">中转等待：Istanbul IST · 5h 55m</li>
+<li class="segment"><strong>IST -&gt; TIA</strong><span>09-27 18:40 - 09-27 19:20 · 1h 40m</span><em>TK1077 · Turkish Airlines · Boeing 737-800</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-tia/tickets-pek-tia/?dcity=pek&amp;acity=tia&amp;dairport=PEK&amp;aairport=TIA&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$40 · 2026-09-30 · Wizz Air, Wizz Air Malta · 1 次中转 · 19h 25m</p>
+        <ol class="segments">
+<li class="segment"><strong>TIA -&gt; MXP T1</strong><span>09-30 05:45 - 09-30 07:50 · 2h 05m</span><em>W45023 · Wizz Air Malta · Airbus A321neo</em></li>
+<li class="layover">中转等待：Milan BGY · 15h 45m</li>
+<li class="segment"><strong>BGY -&gt; BEG T2</strong><span>09-30 23:35 - 10-01 01:10 · 1h 35m</span><em>W64124 · Wizz Air · Airbus A321neo</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/tia-to-beg/tickets-tia-beg/?dcity=tia&amp;acity=beg&amp;dairport=TIA&amp;aairport=BEG&amp;ddate=2026-09-30&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$839 · 2026-10-03 · Air China, Turkish Airlines · 1 次中转 · 14h 20m</p>
+        <ol class="segments">
+<li class="segment"><strong>BEG T2 -&gt; IST</strong><span>10-03 09:00 - 10-03 11:50 · 1h 50m</span><em>TK1082 · Turkish Airlines · Airbus A321</em></li>
+<li class="layover">中转等待：Istanbul IST · 3h 05m</li>
+<li class="segment"><strong>IST -&gt; PEK T3</strong><span>10-03 14:55 - 10-04 05:20 · 9h 25m</span><em>CA860 · Air China · Airbus A330-200</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/beg-to-pek/tickets-beg-pek/?dcity=beg&amp;acity=pek&amp;dairport=BEG&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#5</span>
+        <span class="price">US$1,701</span>
+      </div>
+      <h3>Rinas / Rinas (TIA, AL AL) -> Sarajevo / Sarajevo (SJJ, BA BA)</h3>
+      <p class="route">北京进 TIA，TIA 到 SJJ，从 SJJ 回北京</p>
+      <p class="visa-line">签证：A 免签：阿尔巴尼亚，90天；B 免签：波黑，90天</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$816 · 2026-09-27 · Turkish Airlines · 1 次中转 · 18h 00m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; IST</strong><span>09-27 07:20 - 09-27 12:45 · 10h 25m</span><em>TK197 · Turkish Airlines · Boeing 787-9</em></li>
+<li class="layover">中转等待：Istanbul IST · 5h 55m</li>
+<li class="segment"><strong>IST -&gt; TIA</strong><span>09-27 18:40 - 09-27 19:20 · 1h 40m</span><em>TK1077 · Turkish Airlines · Boeing 737-800</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-tia/tickets-pek-tia/?dcity=pek&amp;acity=tia&amp;dairport=PEK&amp;aairport=TIA&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$43 · 2026-10-01 · Wizz Air Malta · 1 次中转 · 16h 20m</p>
+        <ol class="segments">
+<li class="segment"><strong>TIA -&gt; FCO</strong><span>10-01 06:00 - 10-01 07:40 · 1h 40m</span><em>W45011 · Wizz Air Malta · Airbus A321</em></li>
+<li class="layover">中转等待：Rome FCO T3 · 13h 15m</li>
+<li class="segment"><strong>FCO T3 -&gt; SJJ</strong><span>10-01 20:55 - 10-01 22:20 · 1h 25m</span><em>W46159 · Wizz Air Malta · Airbus A321neo</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/tia-to-sjj/tickets-tia-sjj/?dcity=tia&amp;acity=sjj&amp;dairport=TIA&amp;aairport=SJJ&amp;ddate=2026-10-01&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$842 · 2026-10-03 · Air China, Turkish Airlines · 1 次中转 · 14h 10m</p>
+        <ol class="segments">
+<li class="segment"><strong>SJJ -&gt; IST</strong><span>10-03 09:10 - 10-03 12:10 · 2h 00m</span><em>TK1022 · Turkish Airlines · Airbus A321neo</em></li>
+<li class="layover">中转等待：Istanbul IST · 2h 45m</li>
+<li class="segment"><strong>IST -&gt; PEK T3</strong><span>10-03 14:55 - 10-04 05:20 · 9h 25m</span><em>CA860 · Air China · Airbus A330-200</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/sjj-to-pek/tickets-sjj-pek/?dcity=sjj&amp;acity=pek&amp;dairport=SJJ&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#6</span>
+        <span class="price">US$2,755</span>
+      </div>
+      <h3>Minsk / Minsk (MSQ, BY BY) -> Rinas / Rinas (TIA, AL AL)</h3>
+      <p class="route">北京进 MSQ，MSQ 到 TIA，从 TIA 回北京</p>
+      <p class="visa-line">签证：A 免签：白俄罗斯，30天；避免经俄罗斯进出；B 免签：阿尔巴尼亚，90天</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$1,204 · 2026-09-26 · Air China · 1 次中转 · 16h 10m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; XIY T2</strong><span>09-26 07:15 - 09-26 09:45 · 2h 30m</span><em>CA1231 · Air China · C919</em></li>
+<li class="layover">中转等待：Xi&#x27;an XIY T5 · 4h 35m</li>
+<li class="segment"><strong>XIY T5 -&gt; MSQ</strong><span>09-26 14:20 - 09-26 18:25 · 9h 05m</span><em>CA813 · Air China · Airbus A330</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-msq/tickets-pek-msq/?dcity=pek&amp;acity=msq&amp;dairport=PEK&amp;aairport=MSQ&amp;ddate=2026-09-26&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$714 · 2026-10-03 · Flydubai · 1 次中转 · 23h 30m</p>
+        <ol class="segments">
+<li class="segment"><strong>MSQ -&gt; DXB T3</strong><span>10-03 13:30 - 10-03 20:35 · 6h 05m</span><em>FZ1634 · Flydubai · Boeing 737 MAX 8</em></li>
+<li class="layover">中转等待：Dubai DXB T2 · 11h 40m</li>
+<li class="segment"><strong>DXB T2 -&gt; TIA</strong><span>10-04 08:15 - 10-04 12:00 · 5h 45m</span><em>FZ745 · Flydubai · Boeing 737 MAX 8</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/msq-to-tia/tickets-msq-tia/?dcity=msq&amp;acity=tia&amp;dairport=MSQ&amp;aairport=TIA&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$837 · 2026-10-05 · Air China, Austrian Airlines · 1 次中转 · 16h 15m</p>
+        <ol class="segments">
+<li class="segment"><strong>TIA -&gt; VIE T3</strong><span>10-05 12:05 - 10-05 13:35 · 1h 30m</span><em>OS752 · Austrian Airlines · Airbus A320</em></li>
+<li class="layover">中转等待：Vienna VIE T3 · 5h 25m</li>
+<li class="segment"><strong>VIE T3 -&gt; PEK T3</strong><span>10-05 19:00 - 10-06 10:20 · 9h 20m</span><em>CA618 · Air China · Airbus A350 XWB</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/tia-to-pek/tickets-tia-pek/?dcity=tia&amp;acity=pek&amp;dairport=TIA&amp;aairport=PEK&amp;ddate=2026-10-05&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#7</span>
+        <span class="price">US$2,914</span>
+      </div>
+      <h3>Sarajevo / Sarajevo (SJJ, BA BA) -> Minsk / Minsk (MSQ, BY BY)</h3>
+      <p class="route">北京进 SJJ，SJJ 到 MSQ，从 MSQ 回北京</p>
+      <p class="visa-line">签证：A 免签：波黑，90天；B 免签：白俄罗斯，30天；避免经俄罗斯进出</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$801 · 2026-09-27 · Turkish Airlines · 1 次中转 · 18h 30m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; IST</strong><span>09-27 07:20 - 09-27 12:45 · 10h 25m</span><em>TK197 · Turkish Airlines · Boeing 787-9</em></li>
+<li class="layover">中转等待：Istanbul IST · 6h 10m</li>
+<li class="segment"><strong>IST -&gt; SJJ</strong><span>09-27 18:55 - 09-27 19:50 · 1h 55m</span><em>TK1025 · Turkish Airlines · Airbus A321</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-sjj/tickets-pek-sjj/?dcity=pek&amp;acity=sjj&amp;dairport=PEK&amp;aairport=SJJ&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$1,292 · 2026-10-03 · Flydubai · 1 次中转 · 21h 25m</p>
+        <ol class="segments">
+<li class="segment"><strong>SJJ -&gt; DXB T2</strong><span>10-03 14:05 - 10-03 21:35 · 5h 30m</span><em>FZ762 · Flydubai · Boeing 737 MAX 8</em></li>
+<li class="layover">中转等待：Dubai DXB · 9h 40m</li>
+<li class="segment"><strong>DXB -&gt; MSQ</strong><span>10-04 07:15 - 10-04 12:30 · 6h 15m</span><em>FZ1633 · Flydubai · Boeing 737 MAX 8</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/sjj-to-msq/tickets-sjj-msq/?dcity=sjj&amp;acity=msq&amp;dairport=SJJ&amp;aairport=MSQ&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$821 · 2026-10-05 · Air China · 直飞 · 8h 15m</p>
+        <ol class="segments">
+<li class="segment"><strong>MSQ -&gt; PEK T3</strong><span>10-05 19:20 - 10-06 08:35 · 8h 15m</span><em>CA722 · Air China · Airbus A330</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/msq-to-pek/tickets-msq-pek/?dcity=msq&amp;acity=pek&amp;dairport=MSQ&amp;aairport=PEK&amp;ddate=2026-10-05&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#8</span>
+        <span class="price">US$2,868</span>
+      </div>
+      <h3>Minsk / Minsk (MSQ, BY BY) -> Sarajevo / Sarajevo (SJJ, BA BA)</h3>
+      <p class="route">北京进 MSQ，MSQ 到 SJJ，从 SJJ 回北京</p>
+      <p class="visa-line">签证：A 免签：白俄罗斯，30天；避免经俄罗斯进出；B 免签：波黑，90天</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$1,204 · 2026-09-26 · Air China · 1 次中转 · 16h 10m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; XIY T2</strong><span>09-26 07:15 - 09-26 09:45 · 2h 30m</span><em>CA1231 · Air China · C919</em></li>
+<li class="layover">中转等待：Xi&#x27;an XIY T5 · 4h 35m</li>
+<li class="segment"><strong>XIY T5 -&gt; MSQ</strong><span>09-26 14:20 - 09-26 18:25 · 9h 05m</span><em>CA813 · Air China · Airbus A330</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-msq/tickets-pek-msq/?dcity=pek&amp;acity=msq&amp;dairport=PEK&amp;aairport=MSQ&amp;ddate=2026-09-26&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$822 · 2026-10-01 · Flydubai · 1 次中转 · 24h 35m</p>
+        <ol class="segments">
+<li class="segment"><strong>MSQ -&gt; DXB T3</strong><span>10-01 13:30 - 10-01 20:35 · 6h 05m</span><em>FZ1634 · Flydubai · Boeing 737 MAX 8</em></li>
+<li class="layover">中转等待：Dubai DXB T2 · 12h 35m</li>
+<li class="segment"><strong>DXB T2 -&gt; SJJ</strong><span>10-02 09:10 - 10-02 13:05 · 5h 55m</span><em>FZ761 · Flydubai · Boeing 737 MAX 8</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/msq-to-sjj/tickets-msq-sjj/?dcity=msq&amp;acity=sjj&amp;dairport=MSQ&amp;aairport=SJJ&amp;ddate=2026-10-01&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$842 · 2026-10-03 · Air China, Turkish Airlines · 1 次中转 · 14h 10m</p>
+        <ol class="segments">
+<li class="segment"><strong>SJJ -&gt; IST</strong><span>10-03 09:10 - 10-03 12:10 · 2h 00m</span><em>TK1022 · Turkish Airlines · Airbus A321neo</em></li>
+<li class="layover">中转等待：Istanbul IST · 2h 45m</li>
+<li class="segment"><strong>IST -&gt; PEK T3</strong><span>10-03 14:55 - 10-04 05:20 · 9h 25m</span><em>CA860 · Air China · Airbus A330-200</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/sjj-to-pek/tickets-sjj-pek/?dcity=sjj&amp;acity=pek&amp;dairport=SJJ&amp;aairport=PEK&amp;ddate=2026-10-03&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    
+
+    <article class="deal-card">
+      <div class="deal-top">
+        <span class="rank">#9</span>
+        <span class="price">US$2,929</span>
+      </div>
+      <h3>Rinas / Rinas (TIA, AL AL) -> Minsk / Minsk (MSQ, BY BY)</h3>
+      <p class="route">北京进 TIA，TIA 到 MSQ，从 MSQ 回北京</p>
+      <p class="visa-line">签证：A 免签：阿尔巴尼亚，90天；B 免签：白俄罗斯，30天；避免经俄罗斯进出</p>
+      <div class="segment-block">
+        <h4>1. 北京 -> A</h4>
+        <p>US$816 · 2026-09-27 · Turkish Airlines · 1 次中转 · 18h 00m</p>
+        <ol class="segments">
+<li class="segment"><strong>PEK T3 -&gt; IST</strong><span>09-27 07:20 - 09-27 12:45 · 10h 25m</span><em>TK197 · Turkish Airlines · Boeing 787-9</em></li>
+<li class="layover">中转等待：Istanbul IST · 5h 55m</li>
+<li class="segment"><strong>IST -&gt; TIA</strong><span>09-27 18:40 - 09-27 19:20 · 1h 40m</span><em>TK1077 · Turkish Airlines · Boeing 737-800</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/pek-to-tia/tickets-pek-tia/?dcity=pek&amp;acity=tia&amp;dairport=PEK&amp;aairport=TIA&amp;ddate=2026-09-27&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 PEK -> A</a>
+      </div>
+      <div class="segment-block">
+        <h4>2. A -> B</h4>
+        <p>US$1,292 · 2026-10-04 · Flydubai · 1 次中转 · 22h 30m</p>
+        <ol class="segments">
+<li class="segment"><strong>TIA -&gt; DXB T2</strong><span>10-04 13:00 - 10-04 20:15 · 5h 15m</span><em>FZ746 · Flydubai · Boeing 737 MAX 8</em></li>
+<li class="layover">中转等待：Dubai DXB · 11h 00m</li>
+<li class="segment"><strong>DXB -&gt; MSQ</strong><span>10-05 07:15 - 10-05 12:30 · 6h 15m</span><em>FZ1633 · Flydubai · Boeing 737 MAX 8</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/tia-to-msq/tickets-tia-msq/?dcity=tia&amp;acity=msq&amp;dairport=TIA&amp;aairport=MSQ&amp;ddate=2026-10-04&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 A -> B</a>
+      </div>
+      <div class="segment-block">
+        <h4>3. B -> 北京</h4>
+        <p>US$821 · 2026-10-05 · Air China · 直飞 · 8h 15m</p>
+        <ol class="segments">
+<li class="segment"><strong>MSQ -&gt; PEK T3</strong><span>10-05 19:20 - 10-06 08:35 · 8h 15m</span><em>CA722 · Air China · Airbus A330</em></li>
+</ol>
+        <a href="https://www.trip.com/flights/msq-to-pek/tickets-msq-pek/?dcity=msq&amp;acity=pek&amp;dairport=MSQ&amp;aairport=PEK&amp;ddate=2026-10-05&amp;triptype=ow&amp;class=y&amp;quantity=1&amp;searchboxarg=t&amp;sort=price" target="_blank" rel="noreferrer">预订 B -> PEK</a>
+      </div>
+    </article>
+    </div>
+    </section>
+    <section>
+      <h2>中国护照免签版总览</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>A 入境城市</th>
+              <th>B 返程城市</th>
+              <th>签证状态</th>
+              <th>总价</th>
+              <th>PEK->A</th>
+              <th>A->B</th>
+              <th>B->PEK</th>
+              <th>去程日期</th>
+              <th>A-B 日期</th>
+              <th>返程日期</th>
+              <th>总中转</th>
+              <th>航班号</th>
+            </tr>
+          </thead>
+          <tbody>
+    <tr>
+      <td>1</td>
+      <td><strong>Sarajevo / Sarajevo (SJJ, BA BA)</strong><span>2026-09-27 · Turkish Airlines</span></td>
+      <td><strong>Belgrade / Belgrade (BEG, RS RS)</strong><span>2026-10-03 · Air China, Turkish Airlines</span></td>
+      <td>免签：波黑，90天<br>免签：塞尔维亚，30天</td>
+      <td data-sort="1740">US$1,740</td>
+      <td data-sort="801">US$801</td>
+      <td data-sort="100">US$100</td>
+      <td data-sort="839">US$839</td>
+      <td>2026-09-27</td>
+      <td>2026-10-01</td>
+      <td>2026-10-03</td>
+      <td data-sort="2">2 次</td>
+      <td>TK197, TK1025<br>JU653<br>TK1082, CA860</td>
+    </tr>
+    
+
+    <tr>
+      <td>2</td>
+      <td><strong>Sarajevo / Sarajevo (SJJ, BA BA)</strong><span>2026-09-27 · Turkish Airlines</span></td>
+      <td><strong>Rinas / Rinas (TIA, AL AL)</strong><span>2026-10-05 · Air China, Austrian Airlines</span></td>
+      <td>免签：波黑，90天<br>免签：阿尔巴尼亚，90天</td>
+      <td data-sort="1688">US$1,688</td>
+      <td data-sort="801">US$801</td>
+      <td data-sort="50">US$50</td>
+      <td data-sort="837">US$837</td>
+      <td>2026-09-27</td>
+      <td>2026-10-01</td>
+      <td>2026-10-05</td>
+      <td data-sort="3">3 次</td>
+      <td>TK197, TK1025<br>W46160, W45016<br>OS752, CA618</td>
+    </tr>
+    
+
+    <tr>
+      <td>3</td>
+      <td><strong>Belgrade / Belgrade (BEG, RS RS)</strong><span>2026-09-27 · Turkish Airlines</span></td>
+      <td><strong>Rinas / Rinas (TIA, AL AL)</strong><span>2026-10-05 · Air China, Austrian Airlines</span></td>
+      <td>免签：塞尔维亚，30天<br>免签：阿尔巴尼亚，90天</td>
+      <td data-sort="1693">US$1,693</td>
+      <td data-sort="808">US$808</td>
+      <td data-sort="48">US$48</td>
+      <td data-sort="837">US$837</td>
+      <td>2026-09-27</td>
+      <td>2026-09-30</td>
+      <td>2026-10-05</td>
+      <td data-sort="3">3 次</td>
+      <td>TK197, TK1079<br>W64123, W45026<br>OS752, CA618</td>
+    </tr>
+    
+
+    <tr>
+      <td>4</td>
+      <td><strong>Rinas / Rinas (TIA, AL AL)</strong><span>2026-09-27 · Turkish Airlines</span></td>
+      <td><strong>Belgrade / Belgrade (BEG, RS RS)</strong><span>2026-10-03 · Air China, Turkish Airlines</span></td>
+      <td>免签：阿尔巴尼亚，90天<br>免签：塞尔维亚，30天</td>
+      <td data-sort="1695">US$1,695</td>
+      <td data-sort="816">US$816</td>
+      <td data-sort="40">US$40</td>
+      <td data-sort="839">US$839</td>
+      <td>2026-09-27</td>
+      <td>2026-09-30</td>
+      <td>2026-10-03</td>
+      <td data-sort="3">3 次</td>
+      <td>TK197, TK1077<br>W45023, W64124<br>TK1082, CA860</td>
+    </tr>
+    
+
+    <tr>
+      <td>5</td>
+      <td><strong>Rinas / Rinas (TIA, AL AL)</strong><span>2026-09-27 · Turkish Airlines</span></td>
+      <td><strong>Sarajevo / Sarajevo (SJJ, BA BA)</strong><span>2026-10-03 · Air China, Turkish Airlines</span></td>
+      <td>免签：阿尔巴尼亚，90天<br>免签：波黑，90天</td>
+      <td data-sort="1701">US$1,701</td>
+      <td data-sort="816">US$816</td>
+      <td data-sort="43">US$43</td>
+      <td data-sort="842">US$842</td>
+      <td>2026-09-27</td>
+      <td>2026-10-01</td>
+      <td>2026-10-03</td>
+      <td data-sort="3">3 次</td>
+      <td>TK197, TK1077<br>W45011, W46159<br>TK1022, CA860</td>
+    </tr>
+    
+
+    <tr>
+      <td>6</td>
+      <td><strong>Minsk / Minsk (MSQ, BY BY)</strong><span>2026-09-26 · Air China</span></td>
+      <td><strong>Rinas / Rinas (TIA, AL AL)</strong><span>2026-10-05 · Air China, Austrian Airlines</span></td>
+      <td>免签：白俄罗斯，30天；避免经俄罗斯进出<br>免签：阿尔巴尼亚，90天</td>
+      <td data-sort="2755">US$2,755</td>
+      <td data-sort="1204">US$1,204</td>
+      <td data-sort="714">US$714</td>
+      <td data-sort="837">US$837</td>
+      <td>2026-09-26</td>
+      <td>2026-10-03</td>
+      <td>2026-10-05</td>
+      <td data-sort="3">3 次</td>
+      <td>CA1231, CA813<br>FZ1634, FZ745<br>OS752, CA618</td>
+    </tr>
+    
+
+    <tr>
+      <td>7</td>
+      <td><strong>Sarajevo / Sarajevo (SJJ, BA BA)</strong><span>2026-09-27 · Turkish Airlines</span></td>
+      <td><strong>Minsk / Minsk (MSQ, BY BY)</strong><span>2026-10-05 · Air China</span></td>
+      <td>免签：波黑，90天<br>免签：白俄罗斯，30天；避免经俄罗斯进出</td>
+      <td data-sort="2914">US$2,914</td>
+      <td data-sort="801">US$801</td>
+      <td data-sort="1292">US$1,292</td>
+      <td data-sort="821">US$821</td>
+      <td>2026-09-27</td>
+      <td>2026-10-03</td>
+      <td>2026-10-05</td>
+      <td data-sort="2">2 次</td>
+      <td>TK197, TK1025<br>FZ762, FZ1633<br>CA722</td>
+    </tr>
+    
+
+    <tr>
+      <td>8</td>
+      <td><strong>Minsk / Minsk (MSQ, BY BY)</strong><span>2026-09-26 · Air China</span></td>
+      <td><strong>Sarajevo / Sarajevo (SJJ, BA BA)</strong><span>2026-10-03 · Air China, Turkish Airlines</span></td>
+      <td>免签：白俄罗斯，30天；避免经俄罗斯进出<br>免签：波黑，90天</td>
+      <td data-sort="2868">US$2,868</td>
+      <td data-sort="1204">US$1,204</td>
+      <td data-sort="822">US$822</td>
+      <td data-sort="842">US$842</td>
+      <td>2026-09-26</td>
+      <td>2026-10-01</td>
+      <td>2026-10-03</td>
+      <td data-sort="3">3 次</td>
+      <td>CA1231, CA813<br>FZ1634, FZ761<br>TK1022, CA860</td>
+    </tr>
+    
+
+    <tr>
+      <td>9</td>
+      <td><strong>Rinas / Rinas (TIA, AL AL)</strong><span>2026-09-27 · Turkish Airlines</span></td>
+      <td><strong>Minsk / Minsk (MSQ, BY BY)</strong><span>2026-10-05 · Air China</span></td>
+      <td>免签：阿尔巴尼亚，90天<br>免签：白俄罗斯，30天；避免经俄罗斯进出</td>
+      <td data-sort="2929">US$2,929</td>
+      <td data-sort="816">US$816</td>
+      <td data-sort="1292">US$1,292</td>
+      <td data-sort="821">US$821</td>
+      <td>2026-09-27</td>
+      <td>2026-10-04</td>
+      <td>2026-10-05</td>
+      <td data-sort="2">2 次</td>
+      <td>TK197, TK1077<br>FZ746, FZ1633<br>CA722</td>
+    </tr>
+    </tbody>
+        </table>
+      </div>
+    </section>
+    
+    <footer>本报告为自动化搜索快照，不构成出票保证。签证分类按中国普通护照短期旅游的一般口径整理，税费、行李、退改签、签证、停留天数、入境口岸和中转政策请在出票前复核。</footer>
+  </main>
+  <script>
+    function sortTable(table, column) {
+      const tbody = table.tBodies[0];
+      const rows = Array.from(tbody.rows);
+      const current = table.dataset.sortColumn === String(column) ? table.dataset.sortDir : "desc";
+      const dir = current === "asc" ? "desc" : "asc";
+      table.dataset.sortColumn = String(column);
+      table.dataset.sortDir = dir;
+      rows.sort((a, b) => {
+        const av = a.cells[column].dataset.sort ?? a.cells[column].innerText;
+        const bv = b.cells[column].dataset.sort ?? b.cells[column].innerText;
+        const an = Number(String(av).replace(/[^0-9.]/g, ""));
+        const bn = Number(String(bv).replace(/[^0-9.]/g, ""));
+        const cmp = Number.isFinite(an) && Number.isFinite(bn) && (String(av).match(/\d/) || String(bv).match(/\d/))
+          ? an - bn
+          : String(av).localeCompare(String(bv));
+        return dir === "asc" ? cmp : -cmp;
+      });
+      rows.forEach(row => tbody.appendChild(row));
+    }
+    document.querySelectorAll("table").forEach(table => {
+      table.querySelectorAll("th").forEach((th, index) => {
+        th.addEventListener("click", () => sortTable(table, index));
+      });
+    });
+  </script>
+</body>
+</html>
